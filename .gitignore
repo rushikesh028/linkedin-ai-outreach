@@ -1,0 +1,29 @@
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+backend/.env
+backend/.env.*
+!backend/.env.example
+
+# Google credentials
+backend/credentials/
+
+# Python virtual environments
+**/.venv/
+**/venv/
+
+# Python cache
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+
+# IDE
+.vscode/
+.idea/
+
+# Operating system
+.DS_Store
+Thumbs.db

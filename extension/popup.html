@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LinkedIn AI Outreach</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <div class="logo">in</div>
+      <div class="brand">
+        <h1>AI Outreach</h1>
+        <p>Personalized networking assistant</p>
+      </div>
+      <span id="status" class="status">Ready</span>
+    </header>
+
+    <div class="section-label">PROSPECT INFORMATION</div>
+    <form id="prospectForm">
+      <label for="name">Full name *</label>
+      <input id="name" name="name" placeholder="e.g. Vishal Nalawade" required minlength="2">
+
+      <label for="company">Company *</label>
+      <input id="company" name="company" placeholder="Company name" required minlength="2">
+
+      <label for="designation">Designation</label>
+      <input id="designation" name="designation" placeholder="e.g. Company Owner">
+
+      <label for="industry">Industry</label>
+      <input id="industry" name="industry" placeholder="e.g. Manufacturing">
+
+      <label for="location">Location</label>
+      <input id="location" name="location" placeholder="e.g. Mumbai">
+
+      <label for="linkedin_url">LinkedIn profile URL</label>
+      <input id="linkedin_url" name="linkedin_url" type="url" placeholder="https://www.linkedin.com/in/...">
+
+      <label for="context">Additional context</label>
+      <textarea id="context" name="context" rows="3" placeholder="Add verified details that can make the note more relevant..."></textarea>
+
+      <label for="tone">Message tone</label>
+      <select id="tone" name="tone">
+        <option value="conversational">Conversational</option>
+        <option value="professional">Professional</option>
+        <option value="friendly">Friendly</option>
+      </select>
+
+      <button id="generateBtn" type="submit">Generate AI message</button>
+    </form>
+
+    <section id="resultSection" class="result hidden">
+      <div class="result-heading">
+        <h2>Generated message</h2>
+        <span id="counter">0 / 250</span>
+      </div>
+      <textarea id="generatedMessage" rows="5" maxlength="250" aria-label="Edit generated message"></textarea>
+      <div class="actions">
+        <button id="copyBtn" type="button" class="secondary">Copy message</button>
+        <button id="saveBtn" type="button" class="tertiary">Save locally</button>
+      </div>
+      <p class="notice">Review and edit the note. You must manually submit any connection request on LinkedIn.</p>
+    </section>
+
+    <div id="error" class="error hidden" role="alert"></div>
+    <footer>AI-assisted drafting · Human-controlled outreach</footer>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>

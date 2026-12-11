@@ -1,0 +1,47 @@
+* { box-sizing: border-box; }
+body {
+  width: 390px;
+  margin: 0;
+  background: #f5f7fb;
+  color: #172033;
+  font: 13px/1.45 Arial, sans-serif;
+}
+.container { padding: 18px; }
+.header { display: flex; align-items: center; gap: 11px; margin-bottom: 22px; }
+.logo {
+  display: grid; place-items: center; width: 38px; height: 38px;
+  border-radius: 9px; background: #0a66c2; color: #fff;
+  font-size: 22px; font-weight: 700;
+}
+.brand { min-width: 0; }
+.brand h1 { margin: 0; font-size: 17px; }
+.brand p { margin: 3px 0 0; color: #748096; font-size: 11px; }
+.status { margin-left: auto; color: #16834a; font-size: 11px; }
+.section-label { margin-bottom: 12px; color: #8490a3; font-size: 10px; font-weight: 700; letter-spacing: 1px; }
+label { display: block; margin: 11px 0 5px; font-size: 11px; font-weight: 700; }
+input, textarea, select {
+  width: 100%; border: 1px solid #dce2eb; border-radius: 7px;
+  padding: 9px 10px; background: #fff; color: #172033; font: inherit;
+}
+input:focus, textarea:focus, select:focus { outline: 2px solid #b8d8f5; border-color: #0a66c2; }
+textarea { resize: vertical; }
+button {
+  width: 100%; margin-top: 15px; padding: 11px 12px; border: 0;
+  border-radius: 7px; background: #0a66c2; color: white;
+  font-weight: 700; cursor: pointer;
+}
+button:hover { filter: brightness(.94); }
+button:disabled { opacity: .6; cursor: wait; }
+.result { margin-top: 19px; padding: 13px; border: 1px solid #e0e6ef; border-radius: 9px; background: white; }
+.result-heading { display: flex; justify-content: space-between; align-items: center; margin-bottom: 9px; }
+.result-heading h2 { margin: 0; font-size: 13px; }
+#counter { color: #748096; font-size: 10px; }
+#generatedMessage { min-height: 95px; }
+.actions { display: flex; gap: 8px; }
+.actions button { margin-top: 9px; }
+.secondary { background: #16834a; }
+.tertiary { background: #e9eef5; color: #243247; }
+.notice { margin: 10px 0 0; color: #748096; font-size: 10px; }
+.error { margin-top: 12px; padding: 9px; border-radius: 6px; background: #fff0f0; color: #b42318; font-size: 11px; }
+.hidden { display: none; }
+footer { margin-top: 18px; color: #98a1b1; text-align: center; font-size: 10px; }
