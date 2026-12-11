@@ -1,9 +1,7 @@
-
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
-
     APP_NAME: str = "LinkedIn AI Outreach"
     APP_ENV: str = "development"
 
@@ -16,9 +14,10 @@ class Settings(BaseSettings):
 
     # Google Sheets
     GOOGLE_SHEETS_ID: str = ""
-    GOOGLE_CREDENTIALS_FILE: str = (
-        "credentials/google-service-account.json"
-    )
+    GOOGLE_CREDENTIALS_FILE: str = "credentials/google-service-account.json"
+
+    # Dashboard protection (required to view or update CRM records)
+    DASHBOARD_ACCESS_KEY: str = ""
 
     model_config = SettingsConfigDict(
         env_file=".env",

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>LinkedIn AI Outreach · CRM</title>
+  <link rel="stylesheet" href="/dashboard/styles.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <a class="brand" href="/dashboard/"><span class="brand-mark">in</span><span><b>Outreach</b><small>LINKEDIN CRM</small></span></a>
+    <div class="nav-caption">WORKSPACE</div>
+    <nav>
+      <a class="nav-item active" href="#overview"><span>⌂</span>Overview</a>
+      <a class="nav-item" href="#prospects"><span>▤</span>Prospects <em id="navCount">—</em></a>
+      <a class="nav-item" href="#activity"><span>◷</span>Activity</a>
+      <a class="nav-item" href="/docs" target="_blank" rel="noreferrer"><span>⌘</span>API docs ↗</a>
+    </nav>
+    <div class="side-spacer"></div>
+    <div class="helper-card"><div class="helper-icon">✦</div><b>AI message assistant</b><p>Generate a personal connection note from the Chrome extension.</p><a href="https://www.linkedin.com/" target="_blank" rel="noreferrer">Open LinkedIn <span>↗</span></a></div>
+    <div class="side-foot"><span class="live-dot"></span> API workspace <span class="version">v1.2</span></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="mobile-brand"><span class="brand-mark">in</span><b>Outreach</b></div>
+      <div class="crumb">Workspace <span>/</span> <b id="crumbCurrent">Overview</b></div>
+      <div class="top-actions"><span class="api-state" id="apiState"><i></i> Connecting</span><button class="icon-btn" id="refreshBtn" title="Refresh">↻</button><div class="avatar">LI</div></div>
+    </header>
+
+    <div class="content">
+      <section class="welcome" id="overview">
+        <div><div class="overline">YOUR OUTREACH WORKSPACE</div><h1>Your outreach, at a glance<span>.</span></h1><p>Keep your LinkedIn prospecting organized and moving forward.</p></div>
+        <div class="welcome-actions"><div class="sync-copy"><small>LAST SYNCED</small><b id="lastSync">Not yet</b></div><button class="btn primary" id="refreshDataBtn">↻ &nbsp;Refresh data</button></div>
+      </section>
+
+      <section class="stats">
+        <article class="stat"><div class="stat-top"><span>Total prospects</span><i class="ico blue">▤</i></div><strong id="totalStat">—</strong><small>Saved in Google Sheets</small></article>
+        <article class="stat"><div class="stat-top"><span>Draft messages</span><i class="ico purple">✎</i></div><strong id="draftStat">—</strong><small>Ready for your review</small></article>
+        <article class="stat"><div class="stat-top"><span>Pending requests</span><i class="ico amber">◷</i></div><strong id="pendingStat">—</strong><small>Marked as sent by you</small></article>
+        <article class="stat"><div class="stat-top"><span>Accepted</span><i class="ico green">✓</i></div><strong id="acceptedStat">—</strong><small>Marked as accepted</small></article>
+      </section>
+
+      <section class="overview-grid">
+        <article class="panel pipeline">
+          <div class="panel-head"><div><label>PIPELINE</label><h2>Prospect status</h2></div><a href="#prospects">View prospects →</a></div>
+          <div class="pipeline-body"><div class="donut" id="donut"><div><b id="donutTotal">0</b><small>prospects</small></div></div><div class="legend" id="legend"><p class="muted">Your status breakdown will appear here.</p></div></div>
+        </article>
+        <article class="panel activity" id="activity">
+          <div class="panel-head"><div><label>RECENT ACTIVITY</label><h2>Latest prospects</h2></div><span class="muted" id="recentCount">0 records</span></div>
+          <div id="activityList" class="activity-list"><p class="muted empty">Loading activity…</p></div>
+        </article>
+      </section>
+
+      <section class="panel prospects" id="prospects">
+        <div class="panel-head table-title"><div><label>YOUR CONTACTS</label><h2>Prospects</h2><p>Review generated notes and keep your outreach status up to date.</p></div><a class="btn outline" href="/docs" target="_blank" rel="noreferrer">API documentation ↗</a></div>
+        <div class="toolbar">
+          <div class="filters" role="tablist" aria-label="Filter prospects">
+            <button class="filter active" data-filter="All">All <i id="allCount">0</i></button>
+            <button class="filter" data-filter="Draft">Draft</button>
+            <button class="filter" data-filter="Pending">Pending</button>
+            <button class="filter" data-filter="Accepted">Accepted</button>
+            <button class="filter" data-filter="Follow-up">Follow-up</button>
+            <button class="filter" data-filter="Declined">Declined</button>
+          </div>
+          <label class="search">⌕ <input id="search" type="search" placeholder="Search prospects…"></label>
+        </div>
+        <div class="table-wrap"><table><thead><tr><th>PROSPECT</th><th>DESIGNATION</th><th>LOCATION</th><th>OUTREACH STATUS</th><th>DATE ADDED</th><th></th></tr></thead><tbody id="prospectsBody"><tr><td colspan="6" class="empty-cell">Connecting to Google Sheets…</td></tr></tbody></table></div>
+        <div class="table-foot"><span id="tableSummary">Waiting for data</span><span>Live data · Google Sheets</span></div>
+      </section>
+      <footer><span>LinkedIn AI Outreach</span><span>AI-assisted drafting · Human-controlled outreach</span></footer>
+    </div>
+  </main>
+</div>
+
+<div class="auth-overlay" id="authOverlay">
+  <form class="auth-card" id="authForm">
+    <div class="auth-mark">in</div><label>PRIVATE WORKSPACE</label><h1>Welcome back.</h1>
+    <p>Enter the dashboard access key configured in your Render environment to view and update prospect records.</p>
+    <span class="field-label">Dashboard access key</span><input id="accessKey" type="password" placeholder="Enter your access key" required autocomplete="current-password">
+    <button class="btn primary full" type="submit">Open dashboard →</button>
+    <div id="authError" class="auth-error"></div><small class="auth-note">Your key is kept only for this browser session.</small>
+  </form>
+</div>
+
+<div class="modal-overlay hidden" id="messageModal" role="dialog" aria-modal="true">
+  <section class="message-modal"><div class="modal-head"><div><label>PROSPECT MESSAGE</label><h2 id="modalTitle">Generated message</h2></div><button class="icon-btn" id="closeModal">×</button></div><div class="modal-meta" id="modalMeta"></div><div class="message-text" id="modalMessage"></div><div class="modal-actions"><button class="btn outline" id="copyBtn">Copy message</button><button class="btn primary" id="doneBtn">Done</button></div></section>
+</div>
+<div class="toast" id="toast"></div>
+<script src="/dashboard/dashboard.js"></script>
+</body>
+</html>
