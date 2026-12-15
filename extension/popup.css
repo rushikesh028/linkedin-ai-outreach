@@ -45,3 +45,11 @@ button:disabled { opacity: .6; cursor: wait; }
 .error { margin-top: 12px; padding: 9px; border-radius: 6px; background: #fff0f0; color: #b42318; font-size: 11px; }
 .hidden { display: none; }
 footer { margin-top: 18px; color: #98a1b1; text-align: center; font-size: 10px; }
+
+.primary-inbox{width:100%;margin-top:8px;padding:10px;border:0;border-radius:8px;background:#0a66c2;color:#fff;font-weight:600;cursor:pointer}
+.primary-inbox:hover{background:#004182}
+.primary-inbox:disabled{opacity:.6;cursor:default}
+.autosend{display:flex;gap:6px;align-items:flex-start;margin-top:8px;font-size:11px;color:#8a5a00;line-height:1.3}.autosend input{margin-top:2px}
+.autosend input[type=checkbox]{width:auto;flex:0 0 auto;margin:2px 0 0;padding:0}
+.secondary-inbox{background:#e8f0fa;color:#0a66c2}.secondary-inbox:hover{background:#d4e4f7}
+.refill{float:right;border:0;background:#e8f0fa;color:#0a66c2;border-radius:6px;padding:3px 8px;font-size:11px;font-weight:600;cursor:pointer}

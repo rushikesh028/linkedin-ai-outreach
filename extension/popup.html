@@ -17,7 +17,7 @@
       <span id="status" class="status">Ready</span>
     </header>
 
-    <div class="section-label">PROSPECT INFORMATION</div>
+    <div class="section-label">PROSPECT INFORMATION <button id="refillBtn" type="button" class="refill">Fill from profile</button></div>
     <form id="prospectForm">
       <label for="name">Full name *</label>
       <input id="name" name="name" placeholder="e.g. Vishal Nalawade" required minlength="2">
@@ -53,14 +53,17 @@
     <section id="resultSection" class="result hidden">
       <div class="result-heading">
         <h2>Generated message</h2>
-        <span id="counter">0 / 250</span>
+        <span id="counter">0 / 1000</span>
       </div>
-      <textarea id="generatedMessage" rows="5" maxlength="250" aria-label="Edit generated message"></textarea>
+      <textarea id="generatedMessage" rows="5" maxlength="1000" aria-label="Edit generated message"></textarea>
       <div class="actions">
         <button id="copyBtn" type="button" class="secondary">Copy message</button>
         <button id="saveBtn" type="button" class="tertiary">Save locally</button>
       </div>
-      <p class="notice">Review and edit the note. You must manually submit any connection request on LinkedIn.</p>
+      <label class="autosend"><input type="checkbox" id="autoSend"> Auto-click Send / Send invitation after filling (use sparingly; automated sending can get your LinkedIn account restricted)</label>
+      <button id="connectBtn" type="button" class="primary-inbox">Connect with this note</button>
+      <button id="inboxBtn" type="button" class="primary-inbox secondary-inbox">Message instead (already connected)</button>
+      <p class="notice">Review and edit the note. Open the person's LinkedIn profile first. The message is placed in the Message box; you press Send yourself.</p>
     </section>
 
     <div id="error" class="error hidden" role="alert"></div>
