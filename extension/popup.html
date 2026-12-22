@@ -56,10 +56,12 @@
         <span id="counter">0 / 1000</span>
       </div>
       <textarea id="generatedMessage" rows="5" maxlength="1000" aria-label="Edit generated message"></textarea>
+      <p id="sheetStatus" class="notice" aria-live="polite">Generated prospect records are saved to Google Sheets automatically.</p>
       <div class="actions">
         <button id="copyBtn" type="button" class="secondary">Copy message</button>
         <button id="saveBtn" type="button" class="tertiary">Save locally</button>
       </div>
+      <button id="openSheetBtn" type="button" class="secondary">Open Google Sheet</button>
       <label class="autosend"><input type="checkbox" id="autoSend"> Auto-click Send / Send invitation after filling (use sparingly; automated sending can get your LinkedIn account restricted)</label>
       <button id="connectBtn" type="button" class="primary-inbox">Connect with this note</button>
       <button id="inboxBtn" type="button" class="primary-inbox secondary-inbox">Message instead (already connected)</button>
