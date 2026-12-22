@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "LinkedIn AI Outreach",
-  "version": "1.9.0",
+  "version": "2.0.0",
   "description": "Generate personalized LinkedIn networking notes with AI.",
   "permissions": [
     "activeTab",
