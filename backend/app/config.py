@@ -7,7 +7,8 @@ class Settings(BaseSettings):
 
     # OpenRouter AI
     OPENROUTER_API_KEY: str = ""
-    OPENROUTER_MODEL: str = "meta/muse-ember-1.1:free"
+    # Automatically routes requests to an available free chat model.
+    OPENROUTER_MODEL: str = "openrouter/free"
 
     # Chrome Extension
     EXTENSION_ORIGIN: str = ""
