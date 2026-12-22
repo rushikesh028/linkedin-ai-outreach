@@ -64,6 +64,7 @@ def check_sheets_connection():
     return {
         "connected": True,
         "spreadsheet": spreadsheet.title,
+        "spreadsheet_url": spreadsheet.url,
         "worksheet": worksheet.title,
         "columns": len(HEADERS),
         "message": "Google Sheets connection successful"
