@@ -28,9 +28,8 @@ Generate, review, edit, and copy personalized connection messages.
 - **Chrome Extension:** Access the outreach assistant directly from Chrome.
 - **Prospect Information:** Store name, company, designation, industry, location, LinkedIn URL, and additional context.
 - **Multiple Message Tones:** Choose conversational, professional, or friendly messaging.
-- **Google Sheets Integration:** Automatically save generated prospect records.
+- **Google Sheets Integration:** Automatically save generated prospect records and open the spreadsheet directly from the extension.
 - **Duplicate Detection:** Identify existing prospects and refresh their generated messages.
-- **Outreach Status API:** Update prospect status, including Draft, Pending, Accepted, Declined, and Follow-up.
 - **Local Draft History:** Save generated messages using Chrome Storage.
 - **Character Counter:** Keep generated connection notes within the 250-character limit.
 - **Copy to Clipboard:** Copy messages for manual use on LinkedIn.
@@ -221,7 +220,7 @@ Open these URLs:
 - Swagger Documentation: http://127.0.0.1:8000/docs
 - Google Sheets Health: http://127.0.0.1:8000/api/sheets/health
 
-Keep this terminal running while using the extension.
+Keep this terminal running while using the extension. In the deployed setup, the same API is hosted remotely and does not require your local terminal.
 
 ### 7. Install the Chrome Extension
 
@@ -261,7 +260,7 @@ Restart the FastAPI server after changing `.env`.
 7. Review and edit the generated message.
 8. Copy the message and manually submit your connection request on LinkedIn.
 9. Use **Save locally** to store the draft in Chrome.
-10. Check Google Sheets for the saved prospect record.
+10. Check the save confirmation in the extension, then click **Open Google Sheet** to view prospect records.
 
 ## API Endpoints
 
@@ -271,7 +270,6 @@ Restart the FastAPI server after changing `.env`.
 | GET | `/health` | Backend health check |
 | GET | `/api/sheets/health` | Google Sheets connection check |
 | POST | `/api/generate-message` | Generate and save a prospect message |
-| POST | `/api/prospects/{prospect_id}/status` | Update outreach status |
 
 ### Example: Generate a Message
 
@@ -293,29 +291,7 @@ Request body:
 }
 ```
 
-The response includes the generated message, character count, prospect ID, and Google Sheets save result.
-
-### Example: Update Outreach Status
-
-**POST** `/api/prospects/{prospect_id}/status`
-
-Request body:
-
-```json
-{
-  "status": "Pending"
-}
-```
-
-Supported statuses:
-
-- Draft
-- Pending
-- Accepted
-- Declined
-- Follow-up
-
-The status API updates the corresponding Google Sheets record. This endpoint is available through the backend API; the published Chrome popup does not currently include the status-update controls.
+The response includes the generated message, character count, prospect ID, and Google Sheets save result. The extension shows whether the record was saved or an existing prospect was updated. Use **Open Google Sheet** to view the complete prospect list.
 
 ## Troubleshooting
 
