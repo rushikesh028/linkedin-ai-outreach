@@ -54,6 +54,11 @@ form.addEventListener("submit", async (event) => {
     messageField.value = data.message;
     updateCounter();
     resultSection.classList.remove("hidden");
+    const sheetStatus = document.getElementById("sheetStatus");
+    sheetStatus.textContent = data.saved_to_sheets
+      ? (data.duplicate ? "Updated existing prospect in Google Sheets." : "Prospect saved to Google Sheets.")
+      : (data.save_message || "Message generated, but Google Sheets save failed.");
+    sheetStatus.dataset.saved = String(Boolean(data.saved_to_sheets));
     status.textContent = "Generated";
     await chrome.storage.local.set({ lastProspect: prospect, lastMessage: data.message });
   } catch (error) {
@@ -90,6 +95,26 @@ document.getElementById("saveBtn").addEventListener("click", async () => {
   const button = document.getElementById("saveBtn");
   button.textContent = "Saved locally";
   setTimeout(() => { button.textContent = "Save locally"; }, 1300);
+});
+
+document.getElementById("openSheetBtn").addEventListener("click", async () => {
+  const button = document.getElementById("openSheetBtn");
+  button.disabled = true;
+  button.textContent = "Opening sheet...";
+  try {
+    const response = await fetch(`${API_URL}/api/sheets/health`);
+    const data = await response.json();
+    if (!response.ok || !data.spreadsheet_url) {
+      throw new Error(data.detail || "Google Sheets link is unavailable.");
+    }
+    await chrome.tabs.create({ url: data.spreadsheet_url });
+  } catch (error) {
+    errorBox.textContent = error.message || "Could not open Google Sheets.";
+    errorBox.classList.remove("hidden");
+  } finally {
+    button.disabled = false;
+    button.textContent = "Open Google Sheet";
+  }
 });
 
 loadCurrentTab();
