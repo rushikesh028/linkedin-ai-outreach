@@ -16,9 +16,6 @@ class Settings(BaseSettings):
     GOOGLE_SHEETS_ID: str = ""
     GOOGLE_CREDENTIALS_FILE: str = "credentials/google-service-account.json"
 
-    # Dashboard protection (required to view or update CRM records)
-    DASHBOARD_ACCESS_KEY: str = ""
-
     model_config = SettingsConfigDict(
         env_file=".env",
         env_file_encoding="utf-8",
