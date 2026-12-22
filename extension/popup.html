@@ -3,66 +3,73 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#050505">
   <title>LinkedIn AI Outreach</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="popup.css">
 </head>
 <body>
-  <main class="app-shell">
-    <header class="topbar">
-      <a class="brand" href="#top" aria-label="LinkedIn AI Outreach home"><span class="brand-mark">in</span><span>AI <em>Outreach</em></span></a>
-      <span id="status" class="status"><i></i> Ready</span>
+  <main class="container">
+    <header class="header">
+      <div class="logo">in</div>
+      <div class="brand">
+        <h1>AI Outreach</h1>
+        <p>Personalized networking assistant</p>
+      </div>
+      <span id="status" class="status">Ready</span>
     </header>
 
-    <section class="hero" id="top">
-      <p class="eyebrow"><span>01</span> LINKEDIN NETWORKING ASSISTANT</p>
-      <h1>Make the first<br><em>message count.</em></h1>
-      <p class="intro">Create a thoughtful, relevant connection note from verified prospect details.</p>
-      <div class="signal"><span></span> AI-ASSISTED DRAFTING <b>·</b> HUMAN-CONTROLLED OUTREACH</div>
-    </section>
+    <div class="section-label">PROSPECT INFORMATION <button id="refillBtn" type="button" class="refill">Fill from profile</button></div>
+    <form id="prospectForm">
+      <label for="name">Full name *</label>
+      <input id="name" name="name" placeholder="e.g. Vishal Nalawade" required minlength="2">
 
-    <section class="form-section">
-      <div class="section-head">
-        <div><p class="eyebrow"><span>02</span> PROSPECT DETAILS</p><h2>Who are you reaching out to?</h2></div>
-        <button id="refillBtn" type="button" class="text-action">Fill from profile ↗</button>
+      <label for="company">Company *</label>
+      <input id="company" name="company" placeholder="Company name" required minlength="2">
+
+      <label for="designation">Designation</label>
+      <input id="designation" name="designation" placeholder="e.g. Company Owner">
+
+      <label for="industry">Industry</label>
+      <input id="industry" name="industry" placeholder="e.g. Manufacturing">
+
+      <label for="location">Location</label>
+      <input id="location" name="location" placeholder="e.g. Mumbai">
+
+      <label for="linkedin_url">LinkedIn profile URL</label>
+      <input id="linkedin_url" name="linkedin_url" type="url" placeholder="https://www.linkedin.com/in/...">
+
+      <label for="context">Additional context</label>
+      <textarea id="context" name="context" rows="3" placeholder="Add verified details that can make the note more relevant..."></textarea>
+
+      <label for="tone">Message tone</label>
+      <select id="tone" name="tone">
+        <option value="conversational">Conversational</option>
+        <option value="professional">Professional</option>
+        <option value="friendly">Friendly</option>
+      </select>
+
+      <button id="generateBtn" type="submit">Generate AI message</button>
+    </form>
+
+    <section id="resultSection" class="result hidden">
+      <div class="result-heading">
+        <h2>Generated message</h2>
+        <span id="counter">0 / 1000</span>
       </div>
-
-      <form id="prospectForm">
-        <div class="field-grid">
-          <div class="field"><label for="name">Full name <b>*</b></label><input id="name" name="name" placeholder="e.g. Vishal Nalawade" required minlength="2"></div>
-          <div class="field"><label for="company">Company <b>*</b></label><input id="company" name="company" placeholder="Company name" required minlength="2"></div>
-          <div class="field"><label for="designation">Designation</label><input id="designation" name="designation" placeholder="e.g. Founder"></div>
-          <div class="field"><label for="industry">Industry</label><input id="industry" name="industry" placeholder="e.g. Manufacturing"></div>
-          <div class="field"><label for="location">Location</label><input id="location" name="location" placeholder="e.g. Mumbai"></div>
-          <div class="field"><label for="linkedin_url">LinkedIn profile URL</label><input id="linkedin_url" name="linkedin_url" type="url" placeholder="https://www.linkedin.com/in/..."></div>
-        </div>
-        <div class="field"><label for="context">Additional context <span>OPTIONAL</span></label><textarea id="context" name="context" rows="3" placeholder="Add verified details that can make the note more relevant..."></textarea></div>
-        <div class="field"><label for="tone">Message tone</label><select id="tone" name="tone"><option value="conversational">Conversational</option><option value="professional">Professional</option><option value="friendly">Friendly</option></select></div>
-        <button id="generateBtn" class="generate-btn" type="submit"><span>Generate AI message</span><span>↗</span></button>
-        <p class="form-foot">Your draft is generated through the connected API. Prospect records are saved to Google Sheets when available.</p>
-      </form>
-    </section>
-
-    <section id="resultSection" class="result-section hidden">
-      <div class="section-head result-head"><div><p class="eyebrow"><span>03</span> YOUR DRAFT</p><h2>Ready for review.</h2></div><span id="counter">0 / 1000</span></div>
       <textarea id="generatedMessage" rows="5" maxlength="1000" aria-label="Edit generated message"></textarea>
-      <p id="sheetStatus" class="sheet-status" aria-live="polite">Prospect save status will appear here.</p>
-      <div class="button-row"><button id="copyBtn" type="button" class="outline-btn">Copy message</button><button id="saveBtn" type="button" class="outline-btn">Save locally</button></div>
-      <button id="openSheetBtn" type="button" class="sheet-btn">↗ Open Google Sheet</button>
-      <div class="send-panel">
-        <p class="eyebrow"><span>04</span> LINKEDIN ACTION</p>
-        <label class="autosend"><input type="checkbox" id="autoSend"> <span>Auto-click Send / Send invitation after filling <small>Use sparingly; automated sending can get your LinkedIn account restricted.</small></span></label>
-        <button id="connectBtn" type="button" class="generate-btn"><span>Connect with this note</span><span>↗</span></button>
-        <button id="inboxBtn" type="button" class="outline-btn full-width">Message instead (already connected)</button>
-        <p class="form-foot">Review and edit the note. Open the person's LinkedIn profile first. You can keep sending under your control.</p>
+      <p id="sheetStatus" class="notice" aria-live="polite">Generated prospect records are saved to Google Sheets automatically.</p>
+      <div class="actions">
+        <button id="copyBtn" type="button" class="secondary">Copy message</button>
+        <button id="saveBtn" type="button" class="tertiary">Save locally</button>
       </div>
+      <button id="openSheetBtn" type="button" class="secondary">Open Google Sheet</button>
+      <label class="autosend"><input type="checkbox" id="autoSend"> Auto-click Send / Send invitation after filling (use sparingly; automated sending can get your LinkedIn account restricted)</label>
+      <button id="connectBtn" type="button" class="primary-inbox">Connect with this note</button>
+      <button id="inboxBtn" type="button" class="primary-inbox secondary-inbox">Message instead (already connected)</button>
+      <p class="notice">Review and edit the note. Open the person's LinkedIn profile first. The message is placed in the Message box; you press Send yourself.</p>
     </section>
 
     <div id="error" class="error hidden" role="alert"></div>
-    <footer class="footer"><span>LINKEDIN AI OUTREACH</span><span>Built with intent · 2026</span></footer>
+    <footer>AI-assisted drafting · Human-controlled outreach</footer>
   </main>
   <script src="popup.js"></script>
 </body>
